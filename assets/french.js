@@ -599,5 +599,11 @@ window.nasqFrench = {
   "Volume": "Volume",
   "Duration": "Durée",
   "Complexity": "Complexité",
-  "Suggested model": "Mode recommandé"
+  "Suggested model": "Mode recommandé",
+  "Project logs and archive": "Registres et archive du projet",
+  "Download an Excel log on its own, or start with the optional project archive and its linked folders.": "Téléchargez un registre Excel seul ou démarrez avec l’archive de projet facultative et ses dossiers liés.",
+  "Download Excel logs": "Télécharger les registres Excel",
+  "Explore the optional archive": "Découvrir l’archive facultative",
+  "Optional project archive": "Archive de projet facultative",
+  "Download an optional project archive with folders linked to Excel.": "Téléchargez une archive de projet facultative dont les dossiers sont liés à Excel."
 };

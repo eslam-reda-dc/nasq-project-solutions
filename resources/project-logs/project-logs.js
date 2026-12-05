@@ -33,6 +33,11 @@ function render() {
     "catalog-title":copy.catalog, requirements:copy.requirements, "guide-title":copy.guide, "preview-caption":copy.preview
   })) get(id).textContent = text;
   get("home-link").href = `../../?lang=${lang}`;
+  const archive = {ar:"أرشيف مشروع اختياري",en:"Optional project archive",fr:"Archive de projet facultative"}[lang];
+  for(const id of ["archive-link","archive-cta"]) {
+    get(id).textContent=archive;
+    get(id).href=`../project-archive/?lang=${lang}`;
+  }
   document.querySelector(".logs-preview img").alt = copy.preview;
   fileLanguage.value = selectedLanguage ?? lang;
   const index = {ar:0,en:1,fr:2}[lang];

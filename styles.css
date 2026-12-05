@@ -26,3 +26,9 @@
 .project-logs-link{font-weight:700;font-size:.9rem;white-space:nowrap;color:var(--blue)}
 .nav select.lang{font:inherit;font-size:.875rem;max-width:130px;color:var(--ink)}
 @media(max-width:590px){.nav{gap:10px}.nav select.lang{max-width:100px;padding-inline:7px}.project-logs-link{font-size:.8rem}}
+
+.nasq-project-resources{display:grid;grid-template-columns:1.1fr auto;gap:1rem 1.6rem;align-items:center;background:#edf7f5;border:1px solid #c9e4df;border-radius:15px;padding:1.25rem 1.5rem;margin-block:0 1.7rem}
+.nasq-project-resources h2{font-size:clamp(1.35rem,3vw,2.1rem);margin:0 0 .5rem;color:#0a303f}
+.nasq-project-resources p{margin:0;color:#375461;line-height:1.6}
+.nasq-project-resources .actions{align-items:center}
+@media(max-width:800px){.nasq-project-resources{grid-template-columns:1fr;padding:1.05rem}.nasq-project-resources .actions{justify-content:start}}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Project Archive | NASQ Project Solutions</title>
+  <meta name="description" content="Download the optional NASQ Excel project archive with linked folders, setup instructions, revision examples and troubleshooting.">
+  <link rel="canonical" href="https://eslam-reda-dc.github.io/nasq-project-solutions/resources/project-archive/">
+  <link rel="stylesheet" href="../../assets/experience.css">
+  <link rel="stylesheet" href="archive.css">
+  <script src="../../assets/locale.js" defer></script>
+  <script src="archive.js" type="module"></script>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="../../"><span>N</span>NASQ Project Solutions</a>
+    <nav class="toplinks"><a href="../../" id="home-link">Home</a><a href="../project-logs/" id="logs-link">Project logs</a><select class="lang" id="site-language" aria-label="Site language"></select></nav>
+  </header>
+  <main class="wrap">
+    <section class="archive-hero">
+      <div>
+        <h1 id="title">Ready-to-use project archive</h1>
+        <p class="intro" id="intro">An optional ZIP with a combined workbook, project folders and a working training example.</p>
+        <div class="archive-filter">
+          <label id="language-label" for="archive-language">Archive language</label>
+          <select id="archive-language">
+            <option value="ar">عربي فقط</option><option value="en" selected>English only</option><option value="fr">Français uniquement</option><option value="ar-en">عربي + English</option><option value="ar-fr">عربي + Français</option>
+          </select>
+        </div>
+        <div class="archive-actions"><a class="primary" id="download" download href="downloads/NASQ-Project-Archive-en.zip">Download archive ZIP</a></div>
+        <p id="optional">Regular Excel logs are available separately.</p>
+      </div>
+      <div class="archive-contents">
+        <h2 id="contents">What is in the pack</h2>
+        <ul id="items"></ul>
+      </div>
+    </section>
+    <nav class="archive-jump" aria-label="Archive guide">
+      <a id="start-jump" href="#setup">Set up and use your archive</a>
+      <a id="example-jump" href="#example">Examples</a>
+      <a id="faq-jump" href="#troubleshooting">Troubleshooting</a>
+    </nav>
+    <section class="archive-section" id="setup">
+      <h2 id="start">Set up and use your archive</h2>
+      <div class="archive-steps" id="steps"></div>
+    </section>
+    <section class="archive-section" id="example">
+      <h2 id="example-title">Example path to enter in the workbook</h2>
+      <figure class="archive-example">
+        <figcaption id="example-caption"></figcaption>
+        <div class="archive-example-row">
+          <div><b id="input-label">Path field</b><code dir="ltr">Archive/SD/STR/SD-0001/Rev-00/Drawing.pdf</code></div>
+          <div><b id="button-label">Calculated button</b><span id="open-label">Open document</span></div>
+        </div>
+      </figure>
+    </section>
+    <section class="archive-section" id="troubleshooting">
+      <h2 id="faq-title">Frequently asked questions and troubleshooting</h2>
+      <div id="faq"></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="../../">NASQ Project Solutions</a></footer>
+</body>
+</html>
+

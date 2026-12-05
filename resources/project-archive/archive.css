@@ -1,0 +1,31 @@
+html{scroll-behavior:smooth}
+.archive-hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:start;gap:clamp(1.4rem,5vw,4rem);padding-block:clamp(2.3rem,7vw,6rem) 2rem}
+.archive-hero h1{font-size:clamp(2.35rem,5.8vw,4.7rem);line-height:1.08;margin:0 0 1rem}
+.archive-hero .intro{line-height:1.75;color:#476370;max-width:48ch}
+.archive-contents{padding:1.35rem 1.6rem;background:#eef7f6;border:1px solid #c6e1dd;border-radius:14px}
+.archive-contents h2{margin-block:.15rem .6rem}
+.archive-contents ul{padding-inline-start:1.25rem;margin-block:.75rem 0}
+.archive-contents li{padding-block:.4rem;line-height:1.45}
+.archive-filter{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;margin-block:1.15rem}
+.archive-filter label{font-weight:700}
+.archive-filter select,.topbar select{max-width:100%;background:#fff;color:#163747;border:1px solid #bfced6;padding:.55rem .75rem;border-radius:9px;font:inherit}
+.archive-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.archive-jump{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;border-bottom:1px solid #d5e2e7;padding-block:.8rem}
+.archive-jump a{color:#076960;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.archive-section{padding-block:2rem}
+.archive-section h2{font-size:clamp(1.5rem,3vw,2.3rem);margin-block:0 1rem}
+.archive-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.archive-steps article,.archive-example{margin:0;padding:1rem 1.2rem;border:1px solid #cddde2;border-radius:12px;background:#fff}
+.archive-steps h3{margin:0 0 .45rem}
+.archive-steps p,#faq p{margin:.25rem 0 .15rem;line-height:1.75;color:#375260}
+.archive-example figcaption{color:#375260;margin-block-end:.75rem}
+.archive-example-row{display:grid;grid-template-columns:2fr 1fr;gap:1rem;align-items:start}
+.archive-example-row>div{display:grid;gap:.4rem}
+.archive-example-row code{white-space:normal;overflow-wrap:anywhere;background:#eaf3f5;font-size:.9rem;padding:.5rem;border-radius:5px}
+#open-label{color:#056986;text-decoration:underline;font-weight:700}
+#faq details{border-top:1px solid #d0dfe5;padding:.85rem .3rem}
+#faq details:last-child{border-bottom:1px solid #d0dfe5}
+#faq summary{cursor:pointer;color:#173c4d;font-weight:700}
+.topbar .toplinks{flex-wrap:wrap;gap:.65rem}
+@media(max-width:690px){.archive-hero,.archive-steps,.archive-example-row{grid-template-columns:1fr}.topbar{flex-wrap:wrap}}
+
