@@ -243,6 +243,8 @@ window.nasqFrench = {
   "Structured document environments aligned with project needs": "Environnements documentaires adaptés aux besoins du projet",
   "The information system behind a controlled project": "Le système d’information pour maîtriser le projet",
   "View guide and previews": "Voir le guide et les aperçus",
+  "Try the R4 Document Control demo": "Essayer la démonstration R4 de gestion documentaire",
+  "I developed R4 Document Control Workspace to support NASQ's document control services. The public demo shows document registration, revision control, submission tracking and reporting.": "J’ai développé R4 Document Control Workspace pour appuyer les services de gestion documentaire de NASQ. La démonstration publique présente l’enregistrement des documents, la gestion des révisions, le suivi des soumissions et les rapports.",
   "View professional portfolio": "Voir le portfolio professionnel",
   "View service details": "Voir le détail de la prestation",
   "We establish and operate the document workflows, registers, permissions, submissions, reports and archives that keep every project record current, traceable and available to the right person at the right time.": "Nous mettons en place et gérons les circuits documentaires, registres, accès, soumissions, rapports et archives pour tenir les documents à jour et assurer leur traçabilité.",
