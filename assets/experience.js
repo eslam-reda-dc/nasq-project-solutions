@@ -1,11 +1,11 @@
 (() => {
-  const key = "nasq_language";
+  const localizer = window.nasqLocale;
   const eventKey = "nasq_local_events";
   const globalCoverage = {
     en: "Global remote support",
     ar: "دعم عالمي عن بُعد"
   };
-  let ar = localStorage.getItem(key) === "ar";
+  let locale = localizer?.current() ?? "en";
 
   function normalizeSitewideContent() {
     document.querySelectorAll("[data-en][data-ar]").forEach((el) => {
@@ -20,24 +20,22 @@
     });
   }
 
+  window.nasqText = (en, ar) => locale === "ar" ? ar : locale === "fr" ? (window.nasqFrench?.[en] ?? en) : en;
+
   function apply() {
     normalizeSitewideContent();
-    document.documentElement.lang = ar ? "ar" : "en";
-    document.documentElement.dir = ar ? "rtl" : "ltr";
+    localizer?.apply(locale);
     document.querySelectorAll("[data-en][data-ar]").forEach((el) => {
-      el.textContent = ar ? el.dataset.ar : el.dataset.en;
+      const {en, ar, fr} = el.dataset;
+      el.textContent = locale === "fr" && fr ? fr : window.nasqText(en, ar);
     });
-    document.querySelectorAll(".lang").forEach((el) => {
-      el.textContent = ar ? "EN" : "عربي";
-    });
-    localStorage.setItem(key, ar ? "ar" : "en");
+    const heading = document.querySelector("h1[data-en]");
+    if (heading) document.title = heading.textContent + " | NASQ Project Solutions";
+    document.dispatchEvent(new Event("nasq:language"));
   }
 
-  document.querySelectorAll(".lang").forEach((el) => {
-    el.addEventListener("click", () => {
-      ar = !ar;
-      apply();
-    });
+  document.querySelectorAll("select.lang").forEach(el => {
+    localizer?.picker(el, next => { locale = next; apply(); });
   });
 
   window.nasqTrack = (event, details = {}) => {

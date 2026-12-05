@@ -1,0 +1,22 @@
+.logs-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,4rem);padding-block:clamp(2rem,6vw,5rem)}
+.logs-hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.1;margin:0 0 1rem}
+.logs-hero .intro{color:#49646e;max-width:44ch;margin-block-end:1.5rem}
+.logs-hero .primary{display:inline-flex}
+.logs-note,.logs-preview figcaption{font-size:.9rem;color:#495c69}
+.logs-preview{margin:0;border:1px solid #c8d9df;border-radius:14px;overflow:hidden}
+.logs-preview img{display:block;width:100%;height:auto}
+.logs-preview figcaption{padding:.6rem .85rem}
+.workbook-filter{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;margin-block:1.2rem}
+.workbook-filter label{font-weight:700}
+.workbook-filter select,.topbar select{font:inherit;padding:.55rem .75rem;border-radius:8px;border:1px solid #bacbd3;background:#fff;color:#173447;max-width:100%}
+.log-section{padding-block:1.5rem 3rem}
+.logs-grid,.logs-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1rem}
+.logs-guide{grid-template-columns:repeat(2,minmax(0,1fr))}
+.logs-grid .content-card{display:flex;flex-direction:column;align-items:flex-start}
+.logs-grid .content-card h3,.logs-guide .content-card h3{margin-block:.5rem}
+.logs-grid .content-card p{margin-block:0 1rem}
+.logs-grid .secondary{margin-top:auto}
+.log-code{font-weight:700;color:#08726f}
+.topbar .toplinks{flex-wrap:wrap}
+@media(max-width:730px){.logs-hero,.logs-guide{grid-template-columns:1fr}.topbar{flex-wrap:wrap}}
+
