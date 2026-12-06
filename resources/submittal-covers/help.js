@@ -11,8 +11,8 @@ ar:{
  ['حمّل فاضي أو املا أونلاين','زر الكفر الفاضي ينزّل نموذج واحد حسب اختياراتك، وزر ZIP يجمع الـ١١ نموذج. لو هتملا أونلاين، اكتب بيانات المشروع وأطرافه. أضف الشعارات عند الحاجة، وممكن تحذفها أو تحفظ بيانات المشروع على نفس المتصفح.'],
  ['اكتب الرقم أو ولّده','لو عندك رقم معتمد اكتبه زي ما هو. زر اقترح لي كود يضم المشروع والجهة المصدرة والنوع والتخصص والمسلسل والإصدار، مع إمكانية إضافة المالك أو المنطقة. راجع المسلسل في اللوج. عند إعادة التقديم احتفظ بنفس الأساس وغيّر الإصدار.'],
  ['املأ التفاصيل حسب المستند','في SD ضيف صف لكل لوحة. في إذن الصب حدد العنصر والموقع والموعد والكمية، وأضف مراجع الفحوصات ونتائج التخصصات عند توفرها. في الخطابات اكتب بيانات الهيدر والفوتر والمرجع وموضوع المراسلة.'],
- ['سيب الرد والتوقيعات لمرحلتها','خانات التوقيع والختم مخصصة للاعتماد الفعلي. في SD كود لكل لوحة. تقدر تعدل وصف A–F حسب المشروع. إذن الصب له قرار سماح مستقل. تاريخ استلام المستند وتاريخ المراجعة بيتسجلوا كل واحد في مرحلته.'],
- ['راجع ونزّل وسجّل في اللوج','حدّث المعاينة وراجع توزيع الصفحات A4، الكود والإصدار ونوع المستند. حمّل PDF للإرسال أو Excel/Word للتعديل. سجّل نفس الرقم والإصدار في اللوج. لوج إذن الصب فيه مواعيد الصب والقرار وروابط الإرسال والرد.']
+ ['سيب الرد والتوقيعات لمرحلتها','في MIR أضف صف لكل خامة تحت نفس الفاتورة. في RFI اكتب رد الاستشاري في قسم الرد. NCR يبدأ بإصدار الاستشاري وينتهي بالتحقق والإغلاق. الخطاب Word برقم مرجع وتاريخ. خانات التوقيع والختم مخصصة للاعتماد الفعلي. في SD كود لكل لوحة. تقدر تعدل وصف A–F حسب المشروع. إذن الصب له قرار سماح مستقل. تاريخ استلام المستند وتاريخ المراجعة بيتسجلوا كل واحد في مرحلته.'],
+ ['راجع ونزّل وسجّل في اللوج','حدّث المعاينة وراجع توزيع الصفحات A4، الكود والإصدار ونوع المستند. حمّل PDF للإرسال أو Excel/Word للتعديل. سجّل نفس الرقم والإصدار في اللوج. لوج إذن الصب متاح منفردًا وفي الباكدج، وفيه مواعيد الصب والقرار وروابط الإرسال والرد.']
  ],
  qa:[
  ['خانة مقاول الباطن أو المالك مش ظاهرة','راجع الاختيار أعلى الصفحة. لكل طرف خيار مستقل. حدّث المعاينة بعد تغيير المسار.'],
@@ -33,7 +33,7 @@ en:{
  ['Download blank or fill online','Download one blank form or the ZIP of 11. For online completion enter project details, choose optional logos and save the details on this device only if useful.'],
  ['Enter or suggest a code','Use the project reference if you have it. The code generator combines project, issuer, document type, discipline, sequence and revision. Owner and zone codes are optional. For resubmission keep the base reference and change the revision.'],
  ['Complete the relevant fields','Enter one row per drawing in SD. For pour clearance enter the element, planned date, volume and inspection references. For correspondence complete the header and company contact fields.'],
- ['Record decisions at the relevant stage','Signature and stamp boxes are for actual sign-off. SD decisions are recorded by drawing. Edit A–F wording to match your project. Pour clearance keeps a separate decision.'],
+ ['Record decisions at the relevant stage','In MIR, add one row per material on the invoice. Enter the consultant response in the RFI response section. NCR follows consultant issuance through verification and closure. A letter uses a reference and date without a revision. Signature and stamp boxes are for actual sign-off. SD decisions are recorded by drawing. Edit A–F wording to match your project. Pour clearance keeps a separate decision.'],
  ['Review, download and register','Refresh the A4 preview and review the reference and layout. Download PDF for issuing or Excel/Word for editing. Use the same reference and revision in the register.']
  ],
  qa:[
@@ -46,7 +46,7 @@ en:{
  ['My saved project disappeared','Saving uses the current browser on this device. If site storage was cleared or you changed devices, enter the details again.'],
  ['I have more drawings than the cover can fit','Add up to 12 rows online. For a larger package add a drawing schedule as a separate attachment and reference it on the cover.'],
  ['Where does the consultant sign for receipt?','Use the consultant receipt row, which is separate from the technical decision. The owner receipt appears when selected.'],
- ['How do I use the pour register?','Download the CPC log from Project logs. Enter one clearance per row, then add the clearance decision and actual pour date as they become available.']
+ ['How do I use the pour register?','Download the CPC log individually or as part of the full pack from Project logs. Enter one clearance per row, then add the clearance decision and actual pour date as they become available.']
  ]},
 fr:{
  steps:[
@@ -55,7 +55,7 @@ fr:{
  ['Télécharger ou remplir en ligne','Téléchargez un formulaire vierge ou les onze fichiers en ZIP. Pour la saisie en ligne, renseignez le projet et ajoutez les logos si nécessaire.'],
  ['Saisir ou proposer un code','Si vous avez une référence approuvée, saisissez-la. Le générateur combine projet, émetteur, type, discipline, numéro et révision. Gardez la référence de base pour une nouvelle révision.'],
  ['Compléter les données du document','Ajoutez une ligne par plan. Pour le coulage, saisissez l’élément, l’heure, la quantité et les contrôles. Pour les courriers, renseignez les coordonnées de l’entreprise.'],
- ['Renseigner les décisions au bon moment','Chaque plan dispose d’un code. Adaptez les libellés A–F au projet. L’autorisation de coulage a une décision distincte. Le cachet et le visa restent réservés aux signataires.'],
+ ['Renseigner les décisions au bon moment','Dans un MIR, ajoutez une ligne par matériau de la facture. Renseignez la réponse du maître d’œuvre dans la demande RFI. La NCR suit le constat du maître d’œuvre jusqu’à la clôture. Un courrier comporte une référence et une date. Chaque plan dispose d’un code. Adaptez les libellés A–F au projet. L’autorisation de coulage a une décision distincte. Le cachet et le visa restent réservés aux signataires.'],
  ['Vérifier, télécharger et enregistrer','Actualisez l’aperçu A4. Téléchargez le PDF pour l’envoi ou Excel/Word pour la modification. Reportez la même référence et révision dans le registre.']
  ],
  qa:[
@@ -68,7 +68,7 @@ fr:{
  ['Les données enregistrées ont disparu','La sauvegarde utilise ce navigateur sur cet appareil. Saisissez à nouveau les données si le stockage du site a été effacé.'],
  ['Ma liste de plans est trop longue','Ajoutez jusqu’à 12 lignes en ligne. Pour une liste plus longue, indiquez une liste séparée dans les pièces jointes.'],
  ['Où signer la réception du document ?','Utilisez la ligne de réception du maître d’œuvre, séparée de la décision technique. La réception du maître d’ouvrage est facultative.'],
- ['Comment utiliser le registre de coulage ?','Téléchargez le registre CPC. Saisissez une autorisation par ligne, puis ajoutez la décision et le coulage réel quand ils sont connus.']
+ ['Comment utiliser le registre de coulage ?','Téléchargez le registre CPC seul ou dans le pack. Saisissez une autorisation par ligne, puis ajoutez la décision et le coulage réel quand ils sont connus.']
  ]}
 };
 

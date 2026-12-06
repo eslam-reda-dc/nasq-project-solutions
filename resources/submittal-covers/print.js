@@ -1,5 +1,5 @@
 const WIDTH=1050, HEIGHT=1485, M=37, INNER=WIDTH-2*M;
-const colors={input:['#fff','#153547'],label:['#eaf2f6','#173746'],bar:['#086961','#fff'],title:['#153547','#fff'],center:['#fff','#153547'],choice:['#fff','#153547']};
+const colors={input:['#fff','#153547'],label:['#eaf2f6','#173746'],bar:['#086961','#fff'],title:['#153547','#fff'],center:['#fff','#153547'],choice:['#fff','#153547'],letterPlain:['#fff','#153547'],letterBrand:['#fff','#086961'],letterSubject:['#fff','#153547']};
 const scaleR=1.45;
 function textRuns(ctx,value,max){
  const rows=[];
@@ -23,11 +23,11 @@ function textRuns(ctx,value,max){
 function metrics(ctx,record){
  const cells=record.cells.map(cell=>{
   const w=INNER*cell.span/12;
-  const size=cell.tone==='title'?29:cell.tone==='bar'?18:15;
-  const font=(['title','label','bar'].includes(cell.tone)?'700 ':'400 ')+size+'px Arial, sans-serif';
+  const size=['title','letterBrand'].includes(cell.tone)?29:cell.tone==='bar'?18:15;
+  const font=(['title','label','bar','letterBrand','letterSubject'].includes(cell.tone)?'700 ':'400 ')+size+'px Arial, sans-serif';
   ctx.font=font;
   const lines=textRuns(ctx,cell.value,w-18);
-  return {cell,w,size,font,lines,imgHeight:cell.logo?39:0};
+  return {cell,w,size,font,lines,imgHeight:cell.logo?(cell.tone==='letterPlain'?66:39):0};
  });
  const height=Math.max(record.height,...cells.map(c=>c.lines.length*(c.size+4)+c.imgHeight+9));
  return {cells,height};
@@ -50,7 +50,8 @@ function drawing(ctx,row,y,rtl,imgs){
   const x=rtl?M+INNER-offset-w:M+offset;
   const [bg,ink]=colors[cell.tone];
   ctx.fillStyle=bg;ctx.fillRect(x,y,w,row.height);
-  ctx.strokeStyle='#a6bbc5';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w,row.height);
+  if(!cell.tone.startsWith('letter')){ctx.strokeStyle='#a6bbc5';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w,row.height);}
+  if(row.cells.some(c=>c.cell.tone==='letterBrand')){ctx.fillStyle='#08766E';ctx.fillRect(x,y+row.height-2,w,2);}
   let imageH=0;
   if(cell.logo){
    const img=imgs.get(cell.logo.src), factor=Math.min((w-18)/img.width,imgHeight/img.height);

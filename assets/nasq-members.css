@@ -12,3 +12,5 @@
 }
 #nasq-members-account, #nasq-members-privacy { display: inline-block; margin: .5rem .8rem; }
 [data-nasq-favorite] { font-size: .93rem; }
+
+.nasq-language-links { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; padding: .6rem; }

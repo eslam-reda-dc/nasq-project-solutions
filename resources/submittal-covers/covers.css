@@ -40,3 +40,5 @@ dialog::backdrop{background:#10263399}
 .topbar .toplinks{flex-wrap:wrap}
 @media(max-width:690px){.selectors,.form-grid,#steps{grid-template-columns:1fr}.topbar{flex-wrap:wrap}.toolbar button,.actions button{min-height:46px}.controls .actions button{flex:1 1 100%}}
 
+
+.toggles[hidden] { display: none; }

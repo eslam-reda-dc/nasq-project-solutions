@@ -8,6 +8,7 @@
       try { localStorage.setItem(key,query); } catch {}
       return query;
     }
+    if (document.documentElement.hasAttribute("data-nasq-language-page")) return document.documentElement.lang;
     try {
       const saved=localStorage.getItem(key);
       if (Object.hasOwn(languages,saved)) return saved;
@@ -21,7 +22,11 @@
   function save(lang) {
     try { localStorage.setItem(key,lang); } catch {}
     const url = new URL(location.href);
-    url.searchParams.set("lang",lang);
+    const alternate = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`);
+    if (alternate && document.documentElement.hasAttribute("data-nasq-language-page")) {
+      url.pathname = new URL(alternate.href).pathname;
+      url.searchParams.delete("lang");
+    } else url.searchParams.set("lang",lang);
     history.replaceState(history.state,"",url);
     apply(lang);
   }

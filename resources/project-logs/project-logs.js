@@ -1,4 +1,4 @@
-import {logCatalog, translations} from "./catalog.js?v=20261206-1";
+import {logCatalog, translations} from "./catalog.js?v=20261206-3";
 
 const locale = window.nasqLocale;
 const get = id => document.getElementById(id);
@@ -27,7 +27,7 @@ function element(tag, text, className) {
 
 function render() {
   const copy = translations[lang];
-  document.title = `${copy.title} | NASQ Project Solutions`;
+  if(!document.documentElement.hasAttribute("data-nasq-language-page")) document.title = `${copy.title} | NASQ Project Solutions`;
   for (const [id, text] of Object.entries({
     title:copy.title, intro:copy.intro, "home-link":copy.home, "guide-link":copy.guide,
     "file-language-label":copy.label, bundle:copy.bundle, "bundle-note":copy.bundleNote,

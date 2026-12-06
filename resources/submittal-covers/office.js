@@ -112,6 +112,8 @@ const dw=provider+'/drawingml/2006/';
 export function workbook(model){
  const merges=[],logos=[],validations=[],extra={},over=[];
  const physical=record=>model.rtl?record.cells.slice().reverse():record.cells;
+ const wrapTechnical=['NCR','RFI','MIR'].includes(model.type);
+ let totalHeight=0;
  const rows=model.rows.map((rec,i)=>{
    const r=i+1;let n=0;
    const out=physical(rec).map(cell=>{
@@ -125,7 +127,12 @@ export function workbook(model){
     n+=cell.span;
     return xCell(start,cell.value,tone[cell.tone]);
    });
-   return `<row r="${r}" ht="${Math.round(Math.max(17,rec.height*.70))}" customHeight="1">${out.join('')}</row>`;
+   const lines=cell=>cell.value.split('\n').reduce((count,line)=>count+Math.max(1,Math.ceil(line.length/Math.max(5,cell.span*8-1))),0);
+   const minimum=wrapTechnical?Math.max(...rec.cells.map(cell=>12*lines(cell)+7)):17;
+   const height=Math.min(409,Math.round(Math.max(minimum,rec.height*.70)));
+   totalHeight+=height;
+   return `<row r="${r}" ht="${height}" customHeight="1">${out.join('')}</row>`;
+
  }).join('');
  if(logos.length){
   const links=[];
@@ -141,25 +148,28 @@ export function workbook(model){
   extra['xl/drawings/drawing1.xml']=declaration+`<xdr:wsDr xmlns:xdr="${dw}spreadsheetDrawing" xmlns:a="${dw}main" xmlns:r="${office}">${pictures.join('')}</xdr:wsDr>`;
   over.push(['xl/drawings/drawing1.xml','application/vnd.openxmlformats-officedocument.drawing+xml']);
  }
- const source=declaration+`<worksheet xmlns="${sheetNS}" xmlns:r="${office}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>${sheetView(model.rtl)}<cols><col min="1" max="12" width="9.5" customWidth="1"/></cols><sheetData>${rows}</sheetData><mergeCells count="${merges.length}">${merges.join('')}</mergeCells>${validations.length?'<dataValidations count="'+validations.length+'">'+validations.join('')+'</dataValidations>':''}${sheetOptions}<pageSetup ${paper} fitToWidth="1" fitToHeight="${model.rows.length>55?0:1}"/>${logos.length?'<drawing r:id="rId1"/>':''}</worksheet>`;
+ const source=declaration+`<worksheet xmlns="${sheetNS}" xmlns:r="${office}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>${sheetView(model.rtl)}<cols><col min="1" max="12" width="9.5" customWidth="1"/></cols><sheetData>${rows}</sheetData><mergeCells count="${merges.length}">${merges.join('')}</mergeCells>${validations.length?'<dataValidations count="'+validations.length+'">'+validations.join('')+'</dataValidations>':''}${sheetOptions}<pageSetup ${paper} fitToWidth="1" fitToHeight="${model.rows.length>55||(wrapTechnical&&totalHeight>850)?0:1}"/>${logos.length?'<drawing r:id="rId1"/>':''}</worksheet>`;
  return excel([{name:'Cover',source,print:`$A$1:$L$${model.rows.length}`}],extra,over);
 }
 const wDraw=`xmlns:wp="${dw}wordprocessingDrawing" xmlns:a="${dw}main" xmlns:pic="${dw}picture"`;
 function wParagraph(text,rtl,color='183745',bold=false,size=18){
  const rtlText=/[\u0600-\u06ff]/.test(text),align=rtl?'right':'left';
- return `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="210" w:lineRule="auto"/><w:jc w:val="${align}"/>${rtl?'<w:bidi/>':''}</w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:color w:val="${color}"/><w:sz w:val="${size}"/><w:szCs w:val="${size}"/>${bold?'<w:b/><w:bCs/>':''}${rtlText?'<w:rtl/>':''}</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r></w:p>`;
+ return `<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="275" w:lineRule="auto"/><w:jc w:val="${align}"/>${rtl?'<w:bidi/>':''}</w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:color w:val="${color}"/><w:sz w:val="${size}"/><w:szCs w:val="${size}"/>${bold?'<w:b/><w:bCs/>':''}${rtlText?'<w:rtl/>':''}</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r></w:p>`;
 }
 function wLogo(id,index,logo){
  const [w,h]=region(logo,141,40),cx=w*9525,cy=h*9525;
  return `<w:p><w:r><w:drawing><wp:inline><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${index}" name="Logo ${index}"/><a:graphic><a:graphicData uri="${dw}picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${index}" name="Logo ${index}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
 }
-function wTable(rows,rtl,addImage){
- const borders=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="5" w:color="A6BBC5"/>`).join('');
- return '<w:tbl><w:tblPr><w:tblW w:w="10600" w:type="dxa"/>'+(rtl?'<w:bidiVisual/>':'')+'<w:tblBorders>'+borders+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="45" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="45" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+('<w:gridCol w:w="883"/>').repeat(12)+'</w:tblGrid>'+rows.map(({cells,height})=>`<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="${Math.round(height*9)}" w:hRule="atLeast"/></w:trPr>`+cells.map(cell=>{
-  const bg={bar:'086961',title:'153547',label:'EAF2F6'}[cell.tone];
-  const ink=cell.tone==='bar'||cell.tone==='title'?'FFFFFF':'183745';
-  return `<w:tc><w:tcPr><w:tcW w:w="${cell.span*883}" w:type="dxa"/><w:gridSpan w:val="${cell.span}"/>${bg?`<w:shd w:fill="${bg}"/>`:''}<w:vAlign w:val="center"/></w:tcPr>`+(cell.logo?addImage(cell.logo):'')+cell.value.split('\n').map(line=>wParagraph(line,rtl,ink,!!bg,cell.tone==='title'?27:17)).join('')+'</w:tc>';
- }).join('')+'</w:tr>').join('')+'</w:tbl>';
+function letterParagraphs(rows,rtl,addImage){
+ return rows.map(({cells})=>{
+  const image=cells.find(cell=>cell.logo)?.logo;
+  const content=cells.map(cell=>cell.value).filter(Boolean).join('     ');
+  const bold=cells.some(cell=>['letterBrand','letterSubject'].includes(cell.tone));
+  const size=cells.some(cell=>cell.tone==='letterBrand')?34:22;
+  const lines=content?content.split('\n'):[''];
+  return (image?addImage(image):'')+lines.map(line=>wParagraph(line,rtl,'183745',bold,size)).join('')+
+    (cells.some(cell=>cell.tone==='letterBrand')?wParagraph('─────────────────────────────────────────',rtl,'08766E'): '');
+ }).join('');
 }
 export function word(model){
  const entries={},links=[];
@@ -169,12 +179,12 @@ export function word(model){
    links.push([id,'image','media/'+file]);return wLogo(id,n,logo);
  };
  const w=`xmlns:w="${wordNS}" xmlns:r="${office}" ${wDraw}`;
- const header=wTable(model.header,model.rtl,addImage);
+ const header=letterParagraphs(model.header,model.rtl,addImage);
  entries['word/header1.xml']=declaration+`<w:hdr ${w}>${header}<w:p/></w:hdr>`;
- entries['word/footer1.xml']=declaration+`<w:ftr ${w}>${wTable(model.footer,model.rtl,addImage)}<w:p/></w:ftr>`;
+ entries['word/footer1.xml']=declaration+`<w:ftr ${w}>${wParagraph(model.footer.flatMap(r=>r.cells.map(c=>c.value.replace('\n',': '))).join('   ·   '),model.rtl,'183745',false,18)}<w:p/></w:ftr>`;
  if(links.length)entries['word/_rels/header1.xml.rels']=relationships(links);
  entries['word/_rels/document.xml.rels']=relationships([['rIdHeader','header','header1.xml'],['rIdFooter','footer','footer1.xml']]);
- entries['word/document.xml']=declaration+`<w:document ${w}><w:body>${wTable(model.body,model.rtl,addImage)}<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader"/><w:footerReference w:type="default" r:id="rIdFooter"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="3200" w:right="630" w:bottom="1000" w:left="630" w:header="420" w:footer="390"/>${model.rtl?'<w:bidi/>':''}</w:sectPr></w:body></w:document>`;
+ entries['word/document.xml']=declaration+`<w:document ${w}><w:body>${letterParagraphs(model.body,model.rtl,addImage)}<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader"/><w:footerReference w:type="default" r:id="rIdFooter"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1920" w:right="960" w:bottom="1400" w:left="960" w:header="420" w:footer="390"/>${model.rtl?'<w:bidi/>':''}</w:sectPr></w:body></w:document>`;
  entries['_rels/.rels']=root('word/document.xml');
  entries['[Content_Types].xml']=manifest([['word/document.xml','application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml'],['word/header1.xml','application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml'],['word/footer1.xml','application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml']]);
  return zip(entries);

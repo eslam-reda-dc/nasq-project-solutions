@@ -1,21 +1,21 @@
-import {types,discipline,choices,codes,languageNames,text,title,translation} from './catalog.js';
-import {coverModel,routeKeys,abbreviate,makeCode} from './model.js';
-import {word,workbook,zip} from './office.js';
-import {createPdf,renderPages} from './print.js';
-import {strings,help} from './help.js';
+import {types,discipline,choices,codes,languageNames,text,title,translation,specialSections,letterFields,materialColumns} from './catalog.js?v=20261206-3';
+import {coverModel,routeKeys,abbreviate,makeCode,ncrStatuses} from './model.js?v=20261206-3';
+import {word,workbook,zip} from './office.js?v=20261206-3';
+import {createPdf,renderPages} from './print.js?v=20261206-3';
+import {strings,help} from './help.js?v=20261206-3';
 
 const get=id=>document.getElementById(id);
 const locale=window.nasqLocale;
 const query=new URLSearchParams(location.search);
 const projectKeys=['project','projectCode','owner','consultant','main','sub','companyAr','companyEn','phone','address','email'];
-const logoKeys=['owner','consultant','main','sub'];
+const logoKeys=['owner','consultant','main','sub','letterLogo'];
 const saveKey='nasq-cover-project-v1';
 let site=locale.current(),language=Object.hasOwn(languageNames,query.get('coverLang'))?query.get('coverLang'):site;
 let languageChosen=query.has('coverLang');
 let type=Object.hasOwn(types,query.get('type'))?query.get('type'):'SD';
 let numbers={},project={},logos={},drafts={},previewGeneration=0;
 const flags=()=>({sub:get('route-sub').checked,owner:get('route-owner').checked});
-const active=()=>drafts[type]??=(type==='SD'?{rev:'00',drawings:[{}]}:{rev:'00'});
+const active=()=>drafts[type]??=({rev:'00',...(type==='SD'?{drawings:[{}]}:type==='MIR'?{materials:[{}]}:{})});
 const current=()=>({...project,...active()});
 const tr=k=>strings[site][k];
 const x=(value)=>translation(value,language);
@@ -60,9 +60,9 @@ function button(label,fn,style='secondary'){
  const node=el('button',label,style);node.type='button';node.addEventListener('click',fn);return node;
 }
 function fieldFor(key,target,options={}){
- const date=['date','received','delivery','originalDate','due','observed'].includes(key);
+ const date=['date','received','delivery','originalDate','due','observed','issueDate','responseOn','closeDate'].includes(key);
  const time=['inspection','actualInspection','planned','actual'].includes(key);
- const number=key==='volume';
+ const number=['volume','itemQuantity'].includes(key);
  return field(t(key),target[key],v=>{target[key]=v;},{type:date?'date':time?'datetime-local':number?'number':'text',...(number?{min:0,step:'any'}:{}),...options});
 }
 async function readLogo(file){
@@ -87,8 +87,34 @@ function logoField(k){
  });
  return group;
 }
+function specialDraft(data,d){
+ const pr=section(d.word?t('letterhead'):tr('project'));
+ const parties=d.word?['companyAr','companyEn','phone','address','email']:['consultant','main','owner'];
+ parties.forEach(k=>pr.grid.append(fieldFor(k,project).wrap));
+ (d.word?['letterLogo']:parties).forEach(k=>pr.grid.append(logoField(k)));
+ const defs=d.word?[[null,letterFields]]:specialSections[type];
+ return [pr.container,...defs.map(([label,fields])=>{
+  const block=section(label?t(label):tr('doc'));
+  for(const entry of fields){
+   const k=entry.replace(/\*$/,''),long=entry.endsWith('*')||k==='body';
+   const target=k==='project'?project:data;
+   const label0=k==='ref'&&d.word?t('letterRef'):t(k);
+   const required=k==='ref'||k==='subject'||k==='finding'||k==='question';
+   const choices0=k==='ncrStatus'?[['',tr('select')],...ncrStatuses.map(key=>[key,t(key)])]:
+    k==='discipline'?[['',tr('select')],...Object.values(discipline).map(v=>[x(v),x(v)])]:undefined;
+   const initial=k==='from'&&!d.word?(type==='NCR'?project.consultant:project.main):
+    k==='to'&&!d.word?(type==='NCR'?project.main:project.consultant):undefined;
+   const options={long,wide:long,required,id:'field-'+k,choices:choices0,max:k==='body'?6000:long?1200:165,placeholder:initial};
+   const part=k==='ref'?field(label0,target[k],v=>target[k]=v,options):fieldFor(k,target,options);
+   if(k==='ref'&&d.word)part.wrap.append(button(tr('generator'),openGenerator));
+   block.grid.append(part.wrap);
+  }
+  return block.container;
+ })];
+}
 function formDraft(){
  const data=active(),d=types[type],f=flags(),sections=[];
+ if(d.word||specialSections[type])return specialDraft(data,d);
  const pr=section(tr('project'));
  const parties=['project','projectCode','owner','consultant','main',...(f.sub?['sub']:[])];
  if(d.word)parties.push('companyAr','companyEn','phone','address','email');
@@ -105,22 +131,25 @@ function formDraft(){
  const checks=el('div',undefined,'checks');
  for(const [k,value] of Object.entries(discipline))checks.append(checkbox(x(value),data['d_'+k],v=>data['d_'+k]=v));
  dList.append(checks);details.grid.append(dList);
- const required={IR:'description',MIR:'material',DS:'title',MS:'material',VAR:'vendor','LETR-IN':'subject','LETR-OUT':'subject',RFI:'question',NCR:'finding',CPC:'element'}[type];
+ const required={IR:'description',DS:'title',MS:'material',VAR:'vendor','LETR-IN':'subject','LETR-OUT':'subject',RFI:'question',NCR:'finding',CPC:'element'}[type];
  for(const entry of d.fields){const k=entry.replace('*',''),long=entry.endsWith('*');details.grid.append(fieldFor(k,data,{long,wide:long,required:k===required}).wrap);}
- if(type==='SD'){
-  const holder=el('div',undefined,'field wide');holder.append(el('strong',t('schedules')));
-  for(const [i,entry] of data.drawings.entries()){
-   const line=el('div',undefined,'inner-row');line.append(el('strong',t('drawing')+' '+(i+1)));
+ if(type==='SD'||type==='MIR'){
+  const mir=type==='MIR',rows=mir?data.materials:data.drawings;
+  const columns=mir?materialColumns:['drawingNo','drawingTitle','rev','reference','approvalCode'];
+  const key=mir?'material':'drawingNo';
+  const holder=el('div',undefined,'field wide');holder.append(el('strong',t(mir?'materials':'schedules')));
+  for(const [i,entry] of rows.entries()){
+   const line=el('div',undefined,'inner-row');line.append(el('strong',(mir?t('material'):t('drawing'))+' '+(i+1)));
    const grid=el('div',undefined,'form-grid');
-   for(const k of ['drawingNo','drawingTitle','rev','reference','approvalCode']){
-    const extra=k==='approvalCode'?{choices:[['',tr('select')],...Object.keys(codes).map(c=>[c,c])]}:{required:i===0&&k==='drawingNo'};
+   for(const k of columns){
+    const extra=k==='approvalCode'?{choices:[['',tr('select')],...Object.keys(codes).map(c=>[c,c])]}:{required:i===0&&k===key};
     grid.append(fieldFor(k,entry,extra).wrap);
    }
    line.append(grid);holder.append(line);
   }
   const bar=el('div',undefined,'toolbar');
-  bar.append(button(tr('add'),()=>{if(data.drawings.length>=12){notice(tr('max'));return;}data.drawings.push({});renderForm();}),
-    button(tr('remove'),()=>{if(data.drawings.length>1){data.drawings.pop();renderForm();}}));
+  bar.append(button(mir?t('addMaterial'):tr('add'),()=>{if(rows.length>=12){notice(mir?t('materialLimit'):tr('max'));return;}rows.push({});renderForm();}),
+    button(mir?t('removeMaterial'):tr('remove'),()=>{if(rows.length>1){rows.pop();renderForm();}}));
   holder.append(bar);details.grid.append(holder);
  }
  const marks=(pattern,prefix)=>pattern.split(';').filter(Boolean).map((line,i)=>{
@@ -184,7 +213,8 @@ function renderHelp(){
  }));
 }
 function render(){
- document.title=tr('title')+' | NASQ';
+ if(!document.documentElement.hasAttribute('data-nasq-language-page')) document.title=tr('title')+' | NASQ';
+ get('route-sub').closest('.toggles').hidden=!!(types[type].word||specialSections[type]);
  const labels={home:'home',logs:'logs',title:'title',intro:'intro','type-label':'type','language-label':'language','sub-label':'sub','owner-label':'owner',blank:'blank',pack:'all','show-form':'fill','guide-link':'guide','faq-link':'faq','fill-title':'fill',local:'local',sample:'sample',save:'save',load:'load',erase:'erase','preview-title':'preview',refresh:'refresh',pdf:'pdf',editable:'office',guide:'guide','faq-title':'faq','generator-title':'genTitle','generator-intro':'genIntro',close:'close','apply-code':'use','copy-code':'copy'};
  for(const [id,k] of Object.entries(labels))get(id).textContent=tr(k);
  get('home').href='../../?lang='+site;get('logs').href='../project-logs/?lang='+site;
@@ -204,9 +234,10 @@ function openGenerator(){
   includeOwner:false,discipline:Object.keys(discipline).find(k=>data['d_'+k])||'',
   zone:'',serial:'00001',rev:/^\d{1,2}$/.test(data.rev||'')?data.rev:'00',
  };
+ const letter=types[type].word;
  const box=get('code-fields');box.replaceChildren();
  const field0=(k,label,opts)=>field(label,numbers[k],v=>{numbers[k]=v;updateCode();},opts).wrap;
- for(const [k,label] of [['project',t('projectCode')],['owner',t('owner')],['main',t('main')],['consultant',t('consultant')],...(flags().sub?[['sub',t('sub')]]:[]),['zone',tr('zone')],['serial',tr('seq')],['rev',t('rev')]])box.append(field0(k,label,{max:12}));
+ for(const [k,label] of [['project',t('projectCode')],['owner',t('owner')],['main',t('main')],['consultant',t('consultant')],...(flags().sub?[['sub',t('sub')]]:[]),['zone',tr('zone')],['serial',tr('seq')],...(letter?[]:[['rev',t('rev')]])])box.append(field0(k,label,{max:12}));
  box.append(field0('issuerChoice',t('issuer'),{choices:[['main',t('main')],['consultant',t('consultant')],['owner',t('owner')],...(flags().sub?[['sub',t('sub')]]:[])]}));
  box.append(field0('discipline',t('discipline'),{choices:[['',tr('select')],...Object.entries(discipline).map(([k,v])=>[k,x(v)])]}));
  box.append(checkbox(tr('ownerCode'),false,v=>{numbers.includeOwner=v;updateCode();}));
@@ -230,7 +261,13 @@ function filename(kind,suffix,live=false){
  const ref=live?String(active().ref||'').replace(/[^\p{L}\p{N}_-]+/gu,'-').slice(0,90):'';
  return 'NASQ-'+(ref||kind)+'-'+language+'.'+suffix;
 }
-function build(type0=type,data=current(),assets=logos){return coverModel(type0,language,flags(),data,assets);}
+function build(type0=type,data=current(),assets=logos){
+ if(specialSections[type0]){
+  const ncr=type0==='NCR';
+  data={...data,from:data.from||(ncr?data.consultant:data.main),to:data.to||(ncr?data.main:data.consultant)};
+ }
+ return coverModel(type0,language,flags(),data,assets);
+}
 async function run(fn){
  try{notice(tr('progress'));await fn();notice(tr('done'));}catch(error){console.error(error);notice(tr('error'));}
 }
@@ -283,7 +320,7 @@ get('pdf').addEventListener('click',async()=>{
 get('close').addEventListener('click',()=>get('generator').close());
 get('apply-code').addEventListener('click',()=>{
  const code=get('generated').value;if(!code)return;
- active().ref=code;active().rev=numbers.rev.padStart(2,'0');
+ active().ref=code;if(!types[type].word)active().rev=numbers.rev.padStart(2,'0');
  if(numbers.discipline)active()['d_'+numbers.discipline]=true;
  if(!project.projectCode)project.projectCode=numbers.project;
  get('generator').close();renderForm();get('field-ref').focus();
@@ -296,12 +333,15 @@ get('copy-code').addEventListener('click',async()=>{
  }
 });
 get('sample').addEventListener('click',()=>{
- const filled=Object.entries(active()).some(([k,v])=>k!=='rev'&&k!=='drawings'&&v)||active().drawings?.some(row=>Object.values(row).some(Boolean));
+ const filled=Object.entries(active()).some(([k,v])=>!['rev','drawings','materials'].includes(k)&&v)||(active().drawings||active().materials)?.some(row=>Object.values(row).some(Boolean));
  if(filled&&!confirm(tr('demoWarning')))return;
  project={...project,project:site==='ar'?'مشروع نسق التجريبي':site==='fr'?'Projet de démonstration NASQ':'NASQ demonstration project',projectCode:'DEMO'};
- const model={ref:'DEMO-MC-ST-'+type+'-00001-00',rev:'00',date:new Date().toISOString().slice(0,10),d_ST:true};
+ const day=new Date().toISOString().slice(0,10);
+ const model={ref:'DEMO-MC-ST-'+type+'-00001'+(types[type].word?'':'-00'),rev:'00',date:day,issueDate:day,d_ST:true};
  const sample=site==='ar'?'مثال توضيحي قابل للتعديل':site==='fr'?'Exemple modifiable':'Editable training example';
  for(const entry of types[type].fields)if(entry.endsWith('*')||['element','subject','material','vendor'].includes(entry))model[entry.replace('*','')]=sample;
+ if(types[type].word)Object.assign(model,{subject:sample,body:sample});
+ if(type==='MIR')model.materials=[{material:sample,itemQuantity:'10'},{material:sample,itemQuantity:'25'}];
  if(type==='SD')model.drawings=[{drawingNo:'SD-DEMO-001',drawingTitle:sample,rev:'00'}];
  drafts[type]=model;renderForm();preview();
 });

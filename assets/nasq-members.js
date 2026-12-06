@@ -6,7 +6,7 @@
   const dismissKey = "nasq.member-notice.v1";
   const optOutKey = "nasq.metrics-off.v1";
   const visitTimeout = 30 * 60 * 1000;
-  const page = "/" + location.pathname.slice(root.pathname.length).replace(/index\.html$/, "").toLowerCase();
+  const page = "/" + location.pathname.slice(root.pathname.length).replace(/(?:index|ar|fr)\.html$/, "").toLowerCase();
   const ct = {
     ar: ["حساب نسق اختياري. كل الأدوات والتحميلات متاحة للجميع.", "حسابي / إنشاء حساب", "متابعة كزائر", "الخصوصية", "حفظ النموذج"],
     en: ["A NASQ account is optional. All tools and downloads are open to everyone.", "Account / Create account", "Continue as a guest", "Privacy", "Save template"],

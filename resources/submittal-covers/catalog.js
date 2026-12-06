@@ -3,6 +3,35 @@ const parse = text => Object.fromEntries(text.trim().split('\n').map(line => {
   return [key,words];
 }));
 export const labels = parse(`
+from|من|From|De
+to|إلى|To|À
+attention|عناية|Attention|À l’attention de
+letterRef|رقم المرجع|Reference No.|N° de référence
+issueDate|التاريخ|Date|Date
+letterhead|الترويسة|Letterhead|En-tête
+letterLogo|شعار الجهة المصدرة|Sender’s logo|Logo de l’expéditeur
+greeting|التحية|Salutation|Formule d’appel
+closing|الخاتمة|Closing|Formule de politesse
+position|الصفة الوظيفية|Position|Fonction
+cc|نسخة إلى|Cc|Copie à
+issueNcr|إصدار الاستشاري|Consultant issuance|Émission par le maître d’œuvre
+receiveMain|استلام المقاول|Contractor receipt|Réception par l’entreprise
+contractorReply|رد المقاول|Contractor response|Réponse de l’entreprise
+correction|التصحيح الفوري للحالة|Immediate correction|Correction immédiate
+responsible|المسؤول عن التنفيذ|Action owner|Responsable de l’action
+verifyNcr|تحقق الاستشاري|Consultant verification|Vérification par le maître d’œuvre
+closeDate|تاريخ الإغلاق|Closeout date|Date de clôture
+responseOn|تاريخ الرد|Response date|Date de réponse
+openNcr|مفتوح|Open|Ouvert
+followNcr|مطلوب استكمال|Further action required|Complément requis
+closedNcr|مغلق|Closed|Clôturé
+rfiRequest|طلب الاستفسار الفني|Technical inquiry|Demande d’information technique
+issueBy|اسم مُصدر التقرير|Issued by|Émis par
+receiveBy|اسم مستلم التقرير|Received by|Reçu par
+replyBy|اسم مقدم رد المقاول|Contractor representative|Représentant de l’entreprise
+verifier|اسم مهندس الاستشاري|Consultant engineer|Ingénieur du maître d’œuvre
+replyFiles|مرفقات الرد|Response attachments|Pièces jointes de la réponse
+signer|اسم الموقّع|Signatory name|Nom du signataire
 project|اسم المشروع|Project name|Nom du projet
 projectCode|كود المشروع|Project code|Code du projet
 owner|المالك|Owner|Maître d’ouvrage
@@ -30,6 +59,16 @@ actualInspection|موعد الفحص الفعلي|Actual inspection date and tim
 material|اسم المادة|Material name|Nom du matériau
 supplier|المورد|Supplier|Fournisseur
 manufacturer|المصنع|Manufacturer|Fabricant
+materials|جدول المواد الواردة|Delivered materials|Matériaux livrés
+invoice|رقم الفاتورة|Invoice No.|N° de facture
+deliveryNote|رقم إذن التوريد|Delivery note No.|N° du bon de livraison
+itemQuantity|الكمية|Quantity|Quantité
+unit|الوحدة|Unit|Unité
+batchNo|رقم الدفعة|Batch No.|N° de lot
+addMaterial|إضافة خامة|Add material|Ajouter un matériau
+removeMaterial|حذف آخر خامة|Remove last material|Retirer le dernier matériau
+materialLimit|وصلت للحد الأقصى من صفوف المواد. أرفق كشفًا إضافيًا إذا احتجت.|Material row limit reached. Attach a separate schedule if needed.|Nombre maximal de lignes atteint. Joignez une liste complémentaire si nécessaire.
+ncrStatus|حالة التقرير|Report status|Statut du rapport
 quantity|الكمية والوحدة|Quantity and unit|Quantité et unité
 delivery|تاريخ التوريد|Delivery date|Date de livraison
 ticket|إذن التوريد / رقم الدفعة|Delivery note / batch|Bon de livraison / lot
@@ -172,7 +211,7 @@ SD|تقديم مخططات تنفيذية|Shop Drawing Submittal|Soumission de p
 DS|تقديم مستندات وتقارير|Document Submittal|Soumission de documents
 MS|تقديم اعتماد مواد|Material Submittal|Demande d’agrément de matériaux
 VAR|طلب اعتماد مورد|Vendor Approval Request|Demande d’agrément d’un fournisseur
-LETR-IN|قيد وتوجيه خطاب وارد|Incoming Correspondence Routing Sheet|Fiche de suivi du courrier entrant
+LETR-IN|خطاب وارد|Incoming Letter|Courrier entrant
 LETR-OUT|خطاب صادر|Outgoing Letter|Courrier sortant
 RFI|طلب استفسار فني|Request for Information|Demande d’information technique
 NCR|تقرير عدم مطابقة|Nonconformance Report|Rapport de non-conformité
@@ -180,7 +219,7 @@ CPC|طلب إذن صب خرسانة|Concrete Pour Clearance Request|Demande d’
 `);
 const fields={
  IR:'description* building area drawing itp inspection actualInspection',
- MIR:'material* supplier manufacturer quantity delivery ticket storage approval',
+ MIR:'supplier invoice delivery deliveryNote storage',
  SD:'building previous',
  DS:'title* summary*',
  MS:'material* manufacturer model usage spec vendorRef deviation*',
@@ -217,3 +256,17 @@ export function translation(value,language){
 export const text=(key,language)=>translation(labels[key],language);
 export const title=(type,language)=>translation(types[type].name,language);
 
+
+export const specialSections = {
+  NCR:[
+    ['issueNcr',['project','ref','issueDate','from','to','area','discipline','observed','requirement','finding*','files','issueBy','receiveBy','received']],
+    ['contractorReply',['cause*','correction*','corrective*','responsible','due','replyBy','responseOn']],
+    ['verifyNcr',['verification*','ncrStatus','closeDate','verifier']]
+  ],
+  RFI:[
+    ['rfiRequest',['project','ref','issueDate','from','to','area','discipline','drawing','spec','question*','proposal*','files']],
+    ['response',['response*','reference','replyFiles','responseOn','verifier']]
+  ]
+};
+export const letterFields=['ref','issueDate','from','to','attention','project','subject','greeting','body','closing','signer','position','files','cc'];
+export const materialColumns=['material','manufacturer','itemQuantity','unit','batchNo','approval'];

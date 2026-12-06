@@ -21,7 +21,7 @@ export const logCatalog = [
 export const translations = {
   ar: {
     home:"الرئيسية", title:"لوجات المشاريع", intro:"قوالب Excel جاهزة لمتابعة التقديمات والفحوصات والمراسلات. اختار لغة الملف، ونزّل اللوج اللي تحتاجه أو الباكدج كاملة.",
-    label:"لغة ملف Excel", bundle:"تحميل الباكدج الكاملة", bundleNote:"ZIP فيه اللوجات العشرة والملف المجمّع. لوج إذن الصب متاح منفصل تحت.", download:"تحميل Excel", guide:"طريقة الاستخدام", catalog:"قوالب اللوجات",
+    label:"لغة ملف Excel", bundle:"تحميل الباكدج الكاملة", bundleNote:"ZIP فيه ١١ لوج والملف المجمّع، بما فيهم لوج إذن الصب وملخصه.", download:"تحميل Excel", guide:"طريقة الاستخدام", catalog:"قوالب اللوجات",
     preview:"معاينة تصميم لوج الفحص والداشبورد", requirements:"Excel (.xlsx). معادلات بدون VBA. تحميل مباشر.",
 
     steps:[
@@ -33,7 +33,7 @@ export const translations = {
   },
   en: {
     home:"Home", title:"Project logs", intro:"Excel templates for tracking submittals, inspections and correspondence. Pick a workbook language and download one register or the full pack.",
-    label:"Excel workbook language", bundle:"Download the full pack", bundleNote:"ZIP with ten individual logs and the combined workbook. Download the pour clearance log separately below.", download:"Download Excel", guide:"How to use the logs", catalog:"Register templates",
+    label:"Excel workbook language", bundle:"Download the full pack", bundleNote:"ZIP with 11 individual logs and the combined workbook, including concrete pour clearance and its dashboard.", download:"Download Excel", guide:"How to use the logs", catalog:"Register templates",
     preview:"Design preview of the inspection register and dashboard", requirements:"Excel (.xlsx). Formulas without VBA. Direct downloads.",
 
     steps:[
@@ -45,7 +45,7 @@ export const translations = {
   },
   fr: {
     home:"Accueil", title:"Registres de projet", intro:"Des modèles Excel pour suivre les soumissions, les inspections et les courriers. Choisissez la langue du classeur, puis téléchargez un registre ou le pack complet.",
-    label:"Langue du fichier Excel", bundle:"Télécharger le pack complet", bundleNote:"ZIP avec dix registres individuels et le classeur consolidé. Le registre de coulage est disponible séparément.", download:"Télécharger Excel", guide:"Mode d’emploi", catalog:"Modèles de registres",
+    label:"Langue du fichier Excel", bundle:"Télécharger le pack complet", bundleNote:"ZIP avec 11 registres et le classeur consolidé, dont le registre de coulage et son tableau de bord.", download:"Télécharger Excel", guide:"Mode d’emploi", catalog:"Modèles de registres",
     preview:"Aperçu du registre d’inspection et du tableau de bord", requirements:"Excel (.xlsx). Formules sans VBA. Téléchargement direct.",
 
     steps:[
