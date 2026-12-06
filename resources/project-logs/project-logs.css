@@ -20,3 +20,5 @@
 .topbar .toplinks{flex-wrap:wrap}
 @media(max-width:730px){.logs-hero,.logs-guide{grid-template-columns:1fr}.topbar{flex-wrap:wrap}}
 
+
+.logs-grid .form-link{display:inline-block;margin-top:.8rem;color:#086961;font-weight:700}

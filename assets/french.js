@@ -1,4 +1,5 @@
 window.nasqFrench = {
+  "Prepare submittal forms": "Préparer les formulaires de soumission",
   "Services": "Services",
   "Integrated": "Offre intégrée",
   "Packages": "Formules",

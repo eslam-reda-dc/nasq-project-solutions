@@ -93,6 +93,7 @@ function render() {
       <div><h2 id="project-resources-heading">${t("Project logs and archive","لوجات المشاريع والأرشيف")}</h2><p>${t("Download an Excel log on its own, or start with the optional project archive and its linked folders.","حمّل لوج Excel لوحده، أو ابدأ بباكدج الأرشيف الاختيارية ومجلداتها المربوطة.")}</p></div>
       <div class="actions">
         <a class="primary" href="resources/project-logs/?lang=${locale}">${t("Download Excel logs","تحميل لوجات Excel")}</a>
+        <a class="secondary" href="resources/submittal-covers/?lang=${locale}">${t("Prepare submittal forms","تجهيز وتحميل الكفرات")}</a>
         <a class="secondary" href="resources/project-archive/?lang=${locale}">${t("Explore the optional archive","الأرشيف الاختياري وطريقة استخدامه")}</a>
       </div>
     </section>

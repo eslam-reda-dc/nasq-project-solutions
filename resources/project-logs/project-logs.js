@@ -1,4 +1,4 @@
-import {logCatalog, translations} from "./catalog.js";
+import {logCatalog, translations} from "./catalog.js?v=20261206-1";
 
 const locale = window.nasqLocale;
 const get = id => document.getElementById(id);
@@ -15,6 +15,7 @@ function downloadPath(id) {
 function updateDownloadLinks() {
   get("bundle").href = downloadPath("bundle");
   document.querySelectorAll("[data-download]").forEach(link => { link.href = downloadPath(link.dataset.download); });
+  document.querySelectorAll("[data-cover]").forEach(link => { link.href = `../submittal-covers/?lang=${lang}&type=${link.dataset.cover}&coverLang=${fileLanguage.value}`; });
 }
 
 function element(tag, text, className) {
@@ -50,6 +51,10 @@ function render() {
     link.download = "";
     link.setAttribute("aria-label",`${copy.download} · ${titles[index]}`);
     article.append(code,element("h3",titles[index]),element("p",detail[index]),link);
+    const covers=element('a',{ar:'كفر التقديم',en:'Submittal form',fr:'Formulaire de soumission'}[lang],'link form-link');
+    covers.href=`../submittal-covers/?lang=${lang}&type=${id}&coverLang=${fileLanguage.value}`;
+    covers.dataset.cover=id;
+    article.append(covers);
     return article;
   }));
   get("guide-steps").replaceChildren(...copy.steps.map(([heading,body]) => {
