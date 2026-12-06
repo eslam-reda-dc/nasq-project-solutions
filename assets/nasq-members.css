@@ -1,0 +1,14 @@
+#nasq-members-banner {
+  color: #213d46; background: #edf5f5; border: 1px solid #c8dedd;
+  border-radius: .75rem; padding: .7rem .9rem; margin: 1.5rem auto;
+  width: min(90%, 58rem); display: flex; align-items: center; gap: .65rem 1rem;
+  flex-wrap: wrap; box-sizing: border-box;
+}
+#nasq-members-banner[hidden] { display: none; }
+#nasq-members-banner span { flex: 1 1 18rem; }
+#nasq-members-banner a, #nasq-members-banner button {
+  color: #174b50; font: inherit; text-decoration: underline; background: none;
+  border: 0; padding: .35rem .15rem; cursor: pointer;
+}
+#nasq-members-account, #nasq-members-privacy { display: inline-block; margin: .5rem .8rem; }
+[data-nasq-favorite] { font-size: .93rem; }

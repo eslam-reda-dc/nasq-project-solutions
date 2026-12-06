@@ -190,6 +190,10 @@ function render(){
  get('home').href='../../?lang='+site;get('logs').href='../project-logs/?lang='+site;
  setOptions(get('type'),Object.keys(types).map(k=>[k,k+' · '+title(k,site)]),type);
  setOptions(get('language'),Object.entries(languageNames),language);
+ const favorite=get('cover-favorite'), membership=window.nasqMembership;
+ favorite.dataset.nasqFavorite='cover:'+type;
+ favorite.href=membership?.accountUrl({save:'cover:'+type})||'../../account/?lang='+site+'&save='+encodeURIComponent('cover:'+type);
+ favorite.textContent=membership?.favoriteLabel()||{ar:'حفظ النموذج',en:'Save template',fr:'Enregistrer le modèle'}[site];
  renderHelp();renderForm();get('preview').replaceChildren();
 }
 function openGenerator(){
@@ -214,10 +218,11 @@ function updateCode(){
  get('generated').textContent=code||tr('invalid');
  get('apply-code').disabled=!code;get('copy-code').disabled=!code;
 }
-function download(bytes,file,mime){
+function download(bytes,file,mime,item,selectedLanguage){
  const blob=bytes instanceof Blob?bytes:new Blob([bytes],{type:mime});
  const url=URL.createObjectURL(blob),link=el('a');link.href=url;link.download=file;
  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),25000);
+ window.nasqMembership?.download(item,selectedLanguage,file.split('.').pop());
 }
 const XLS='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',DOC='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 function office(m){return m.word?word(m):workbook(m);}
@@ -256,22 +261,23 @@ get('show-form').addEventListener('click',()=>{
 });
 get('fields').addEventListener('submit',e=>e.preventDefault());
 get('blank').addEventListener('click',()=>run(()=>{
- const m=build(type,{},{});download(office(m),filename(type,m.word?'docx':'xlsx'),m.word?DOC:XLS);
+ const m=build(type,{},{});download(office(m),filename(type,m.word?'docx':'xlsx'),m.word?DOC:XLS,'COVER-'+type,language);
 }));
 get('pack').addEventListener('click',()=>run(()=>{
  const all={};for(const type0 of Object.keys(types)){
   const m=build(type0,{},{});all[filename(type0,m.word?'docx':'xlsx')]=office(m);
  }
- download(zip(all),'NASQ-Submittal-Covers-'+language+'.zip','application/zip');
+ download(zip(all),'NASQ-Submittal-Covers-'+language+'.zip','application/zip','SUBMITTAL-COVERS',language);
 }));
 get('refresh').addEventListener('click',preview);
 get('editable').addEventListener('click',()=>{
- if(validate())run(()=>{const m=build();download(office(m),filename(type,m.word?'docx':'xlsx',true),m.word?DOC:XLS);});
+ if(validate())run(()=>{const m=build();download(office(m),filename(type,m.word?'docx':'xlsx',true),m.word?DOC:XLS,'COVER-'+type,language);});
 });
 get('pdf').addEventListener('click',async()=>{
  if(!validate())return;
  const button0=get('pdf');button0.disabled=true;
- try{await run(async()=>download(await createPdf(build()),filename(type,'pdf',true),'application/pdf'));}
+ const model=build(), file=filename(type,'pdf',true), item='COVER-'+type, selectedLanguage=language;
+ try{await run(async()=>download(await createPdf(model),file,'application/pdf',item,selectedLanguage));}
  finally{button0.disabled=false;}
 });
 get('close').addEventListener('click',()=>get('generator').close());

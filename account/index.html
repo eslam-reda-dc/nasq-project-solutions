@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>حساب نسق | NASQ Project Solutions</title>
+<link rel="stylesheet" href="../assets/nasq-account.css?v=1">
+<script defer src="../assets/nasq-members.js?v=1"></script>
+<script type="module" src="../assets/nasq-account.js?v=1"></script>
+</head>
+<body>
+<header>
+ <a id="home" href="../">NASQ Project Solutions</a>
+ <label><span id="language-label">لغة الموقع</span> <select id="site-language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></label>
+</header>
+<main>
+ <h1 id="heading">حساب نسق</h1>
+ <p id="intro">استخدم نسق كزائر أو اعمل حساب اختياري لحفظ النماذج.</p>
+ <p id="message" role="status" aria-live="polite"></p>
+ <section id="signed-out">
+  <h2 id="login-title">الدخول أو إنشاء حساب</h2>
+  <form id="login">
+   <label for="email" id="email-label">البريد الإلكتروني</label>
+   <input type="email" id="email" required autocomplete="email" dir="ltr">
+   <button id="send" type="submit" disabled>إرسال رابط الدخول</button>
+  </form>
+  <a id="guest" href="../resources/">متابعة كزائر</a>
+ </section>
+ <section id="member" hidden>
+  <h2 id="favorites-title">نماذجي المفضلة</h2>
+  <p id="identity"></p>
+  <button id="save" type="button" hidden></button>
+  <ul id="favorites"></ul>
+  <button id="logout" type="button">تسجيل الخروج</button>
+ </section>
+ <section id="dashboard" hidden>
+  <h2 id="stats-title">إحصائيات نسق</h2>
+  <label for="period" id="period-label">آخر عدد أيام</label>
+  <select id="period"><option>7</option><option selected>30</option><option>90</option></select>
+  <p id="metrics-definition"></p>
+  <dl id="totals"></dl>
+  <div id="breakdowns"></div>
+ </section>
+ <section id="privacy">
+  <h2 id="privacy-title">الخصوصية</h2>
+  <p id="privacy-note"></p>
+  <label><input type="checkbox" id="metrics-toggle"> <span id="opt-label"></span></label>
+ </section>
+</main>
+</body>
+</html>

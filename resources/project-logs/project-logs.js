@@ -44,6 +44,7 @@ function render() {
   const index = {ar:0,en:1,fr:2}[lang];
   get("logs-grid").replaceChildren(...logCatalog.map(([id,titles,detail]) => {
     const article = element("article","","content-card");
+    article.id = "log-" + id;
     const code = element("span",id,"log-code");
     code.dir = "ltr";
     const link = element("a",copy.download,"secondary");
@@ -54,7 +55,11 @@ function render() {
     const covers=element('a',{ar:'كفر التقديم',en:'Submittal form',fr:'Formulaire de soumission'}[lang],'link form-link');
     covers.href=`../submittal-covers/?lang=${lang}&type=${id}&coverLang=${fileLanguage.value}`;
     covers.dataset.cover=id;
-    article.append(covers);
+    const membership=window.nasqMembership;
+    const favorite=element("a",membership?.favoriteLabel()||{ar:"حفظ النموذج",en:"Save template",fr:"Enregistrer le modèle"}[lang],"link form-link");
+    favorite.dataset.nasqFavorite="log:"+id;
+    favorite.href=membership?.accountUrl({save:"log:"+id})||"../../account/?lang="+lang+"&save="+encodeURIComponent("log:"+id);
+    article.append(covers,favorite);
     return article;
   }));
   get("guide-steps").replaceChildren(...copy.steps.map(([heading,body]) => {
@@ -69,3 +74,5 @@ locale.picker(get("site-language"), next => { lang=next; render(); });
 fileLanguage.addEventListener("change", () => { selectedLanguage=fileLanguage.value; updateDownloadLinks(); });
 render();
 
+
+if (/^#log-[A-Z0-9-]+$/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView();
