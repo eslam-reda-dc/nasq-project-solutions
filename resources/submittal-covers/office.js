@@ -148,7 +148,7 @@ export function workbook(model){
   extra['xl/drawings/drawing1.xml']=declaration+`<xdr:wsDr xmlns:xdr="${dw}spreadsheetDrawing" xmlns:a="${dw}main" xmlns:r="${office}">${pictures.join('')}</xdr:wsDr>`;
   over.push(['xl/drawings/drawing1.xml','application/vnd.openxmlformats-officedocument.drawing+xml']);
  }
- const source=declaration+`<worksheet xmlns="${sheetNS}" xmlns:r="${office}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>${sheetView(model.rtl)}<cols><col min="1" max="12" width="9.5" customWidth="1"/></cols><sheetData>${rows}</sheetData><mergeCells count="${merges.length}">${merges.join('')}</mergeCells>${validations.length?'<dataValidations count="'+validations.length+'">'+validations.join('')+'</dataValidations>':''}${sheetOptions}<pageSetup ${paper} fitToWidth="1" fitToHeight="${model.rows.length>55||(wrapTechnical&&totalHeight>850)?0:1}"/>${logos.length?'<drawing r:id="rId1"/>':''}</worksheet>`;
+ const source=declaration+`<worksheet xmlns="${sheetNS}" xmlns:r="${office}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>${sheetView(model.rtl)}<cols><col min="1" max="12" width="9.5" customWidth="1"/></cols><sheetData>${rows}</sheetData><mergeCells count="${merges.length}">${merges.join('')}</mergeCells>${validations.length?'<dataValidations count="'+validations.length+'">'+validations.join('')+'</dataValidations>':''}${sheetOptions}<pageSetup ${paper} fitToWidth="1" fitToHeight="${model.rows.length>55||(wrapTechnical&&totalHeight>1030)?0:1}"/>${logos.length?'<drawing r:id="rId1"/>':''}</worksheet>`;
  return excel([{name:'Cover',source,print:`$A$1:$L$${model.rows.length}`}],extra,over);
 }
 const wDraw=`xmlns:wp="${dw}wordprocessingDrawing" xmlns:a="${dw}main" xmlns:pic="${dw}picture"`;

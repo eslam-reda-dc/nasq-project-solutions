@@ -1,6 +1,6 @@
 import {types,discipline,choices,codes,languageNames,text,title,translation,specialSections,letterFields,materialColumns} from './catalog.js?v=20261206-3';
 import {coverModel,routeKeys,abbreviate,makeCode,ncrStatuses} from './model.js?v=20261206-3';
-import {word,workbook,zip} from './office.js?v=20261206-3';
+import {word,workbook,zip} from './office.js?v=20261206-4';
 import {createPdf,renderPages} from './print.js?v=20261206-3';
 import {strings,help} from './help.js?v=20261206-3';
 
