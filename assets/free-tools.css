@@ -1,0 +1,19 @@
+/* NASQ companion resources: isolated, responsive, multilingual. */
+.nasq-related{margin:32px 0 40px;padding:clamp(16px,3vw,26px);border:1px solid var(--line,#e5edf3);border-radius:20px;background:var(--surface,#f5f8fb)}
+.nasq-related-lang{display:none}
+html[lang=en] .nasq-related-lang[data-related-lang=en],html[lang=ar] .nasq-related-lang[data-related-lang=ar],html[lang=fr] .nasq-related-lang[data-related-lang=fr]{display:block}
+.nasq-related h2{color:var(--navy,#10263e);font-size:clamp(19px,3vw,25px);margin:0 0 4px;line-height:1.4}
+.nasq-related p{color:var(--muted,#647589);margin:0 0 15px}
+.nasq-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nasq-related-card{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line,#e5edf3);border-radius:14px;background:#fff;color:var(--navy,#10263e);text-decoration:none;min-width:0}
+.nasq-related-card:hover{border-color:var(--blue,#0965e9);box-shadow:0 4px 16px rgba(16,38,62,.08)}
+.nasq-related-card:focus-visible{outline:3px solid var(--blue,#0965e9);outline-offset:3px}
+.nasq-related-icon{flex:0 0 40px;display:grid;place-items:center;height:40px;border-radius:10px;background:#e8f1ff;color:#0965e9;font-size:23px;font-weight:bold}
+.nasq-related-copy{display:grid;gap:5px;min-width:0}
+.nasq-related-copy strong{font-size:16px;line-height:1.4}
+.nasq-related-copy>span{font-size:13px;color:var(--muted,#647589);line-height:1.6}
+.nasq-related-copy .nasq-related-link{font-weight:750;color:var(--blue,#0965e9)}
+.nasq-proc-preview{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.nasq-proc-preview figure{margin:0;min-width:0}.nasq-proc-preview img{display:block;width:100%;height:auto;border:1px solid var(--line,#e5edf3);border-radius:12px}.nasq-proc-preview figcaption{font-size:13px;color:var(--muted,#647589);padding:5px 0}
+@media(max-width:700px){.nasq-related-grid,.nasq-proc-preview{grid-template-columns:1fr}}
+@media print{.nasq-related{display:none!important}}
