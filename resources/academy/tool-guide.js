@@ -1,0 +1,20 @@
+(function toolGuides(){
+"use strict";
+const lang=document.documentElement.lang,i=({ar:0,en:1,fr:2})[lang]??1,L=(a,b,c)=>[a,b,c][i],D=window.NASQToolGuides;
+if(!D)return;
+function el(t,s,c){const e=document.createElement(t);if(s!==undefined)e.textContent=s;if(c)e.className=c;return e;}
+const norm=s=>String(s).trim().replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632)).replace(/[۰-۹]/g,x=>String(x.charCodeAt(0)-1776)).replace(/[٫,]/g,".").toLowerCase();
+const key="nasq-tool-guide-progress-"+lang;let done={};try{done=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){}
+for(const [id,data] of Object.entries(D)){const article=document.getElementById(id);if(!article)continue;
+const details=el("details",undefined,"tool-field-guide");details.append(el("summary",L("دليل الخانات بالتفصيل","Detailed field guide","Guide détaillé des champs")));
+const body=el("div",undefined,"detail-body"),scroll=el("div",undefined,"learn-table-scroll"),table=el("table"),head=el("thead"),hr=el("tr");for(const name of [L("الخانة / الوظيفة","Field / function","Champ / fonction"),L("ماذا أفعل؟","How to use it","Mode d’emploi")]){const th=el("th",name);th.scope="col";hr.append(th);}head.append(hr);table.append(head);
+const tbody=el("tbody");for(const [field,desc] of data.fields){const row=el("tr");row.append(el("td",field),el("td",desc[i]));tbody.append(row);}table.append(tbody);scroll.append(table);body.append(scroll);details.append(body);
+const fa=el("details");fa.append(el("summary",L("أسئلة شائعة وحلول","FAQs and solutions","Questions et solutions")));const fb=el("div",undefined,"detail-body");for(const row of data.faq)fb.append(el("p",row[i]));fa.append(fb);
+const practice=el("details");practice.append(el("summary",L("تمرين عملي على الأداة","Hands-on exercise","Exercice pratique")));const pb=el("div",undefined,"detail-body");pb.append(el("p",data.case[0][i]));const form=el("form");form.noValidate=true;const inputs=[];
+for(const [j,[label,expected]] of data.case[1].entries()){const lab=el("label",label),input=el("input"),feedback=el("p","","learn-feedback");input.type="text";input.id=`guide-${id}-${j}`;input.autocomplete="off";input.maxLength=240;lab.htmlFor=input.id;feedback.id=input.id+"-feedback";feedback.setAttribute("aria-live","polite");input.setAttribute("aria-describedby",feedback.id);form.append(lab,input,feedback);inputs.push({input,expected,feedback});}
+const check=el("button",L("راجع الإجابة","Check answer","Vérifier"),"primary"),reset=el("button",L("إعادة التمرين","Reset","Réinitialiser"),"secondary"),status=el("p",done[id]?L("أكملت هذا التطبيق سابقًا.","Previously completed.","Déjà terminé."):"","learn-feedback");check.type="submit";reset.type="reset";status.setAttribute("role","status");const buttons=el("div",undefined,"learn-actions");buttons.append(check,reset);form.append(buttons,status);
+form.addEventListener("submit",e=>{e.preventDefault();let score=0;for(const x of inputs){const correct=norm(x.input.value)===norm(x.expected);x.input.setAttribute("aria-invalid",String(!correct));x.feedback.textContent=correct?L("صحيح.","Correct.","Correct."):L("راجع السيناريو والدليل. القيمة المطلوبة: ","Review the scenario and guide. Expected: ","Relisez le scénario et le guide. Valeur attendue : ")+x.expected;if(correct)score++;}status.textContent=score+"/"+inputs.length+" — "+(score===inputs.length?L("تم إكمال التمرين.","Exercise complete.","Exercice terminé."):L("صحح الخانات وحاول مرة أخرى.","Correct fields and retry.","Corrigez et réessayez."));if(score===inputs.length){done[id]=true;try{localStorage.setItem(key,JSON.stringify(done));}catch(e){}}});
+form.addEventListener("reset",()=>{for(const x of inputs){x.feedback.textContent="";x.input.removeAttribute("aria-invalid");}status.textContent="";});pb.append(form);practice.append(pb);
+const anchor=article.querySelector(".learn-actions");if(anchor)anchor.before(details,fa,practice);else article.append(details,fa,practice);
+}
+})();
