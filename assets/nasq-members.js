@@ -67,7 +67,12 @@
     endpoint, apiKey, root:root.href, accountUrl, metricsEnabled,
     favoriteLabel() { return ct[lang()][4]; },
     setMetricsEnabled(enabled) { write("localStorage", optOutKey, enabled ? "0" : "1"); },
-    download(item, language, format) { record("download", item, language, format); }
+    download(item, language, format) { record("download", item, language, format); },
+    activity(name) {
+      const meeting = ["assessment/start","assessment/result","training/lesson-complete","practice/exercise-complete"];
+      const guide = /^(logs|covers|coding|procurement|archive|meetings|health|scope|dashboard)\/assessment\/(start|result)$/;
+      if ((page === "/resources/meeting-management/" && meeting.includes(name)) || (page === "/resources/academy/" && guide.test(name))) record("view",null,lang(),null,page+name+"/");
+    }
   });
   if (page === "/account/") return;
 
@@ -97,6 +102,7 @@
   function refresh() {
     const [message, account, dismiss, privacy, favorite] = ct[lang()];
     const notice = document.getElementById("nasq-members-banner");
+    if (!notice || !document.getElementById("nasq-members-account") || !document.getElementById("nasq-members-privacy")) return;
     notice.firstChild.textContent = message;
     notice.querySelector("a").textContent = account;
     notice.querySelector("a").href = accountUrl();
