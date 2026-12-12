@@ -95,6 +95,8 @@ function render() {
         <a class="primary" href="resources/project-logs/?lang=${locale}">${t("Download Excel logs","تحميل لوجات Excel")}</a>
         <a class="secondary" href="resources/submittal-covers/?lang=${locale}">${t("Prepare submittal forms","تجهيز وتحميل الكفرات")}</a>
         <a class="secondary" href="resources/project-archive/?lang=${locale}">${t("Explore the optional archive","الأرشيف الاختياري وطريقة استخدامه")}</a>
+        <a class="secondary" href="resources/meeting-management/${locale==='ar'?'':locale==='fr'?'fr.html':'en.html'}">${locale==='fr'?'Gestion des réunions':t("Meeting management","إدارة الاجتماعات")}</a>
+        <a class="secondary" href="resources/academy/${locale==='ar'?'':locale==='fr'?'fr.html':'en.html'}">${locale==='fr'?'Académie NASQ':t("NASQ Academy","أكاديمية نسق")}</a>
       </div>
     </section>
 
