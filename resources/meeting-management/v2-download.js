@@ -1,0 +1,35 @@
+(function v2Download(){
+"use strict";
+const NAME="NASQ_Meeting_Management_V2_All_Languages.zip",URL_PATH="downloads/"+NAME,EXPECTED_SIZE=1718094,SHA="db98cc55053611a09135a5efd3bf9141ba66a8e47354b4eee5988f70a8b33e3b";
+const lang=document.documentElement.lang,li=({ar:0,en:1,fr:2})[lang]??1,L=(a,b,c)=>[a,b,c][li];
+const languages=[["AR","العربية"],["EN","English"],["FR","Français"],["AR_EN","العربية + English"],["AR_FR","العربية + Français"]];
+const formats=[
+["work",L("Excel — نسخة العمل","Excel — work copy","Excel — travail")],
+["demo",L("Excel — نسخة التدريب","Excel — training copy","Excel — exercice")],
+["mom",L("Word — المحضر الفارغ","Word — blank minutes","Word — PV vierge")],
+["example",L("Word — محضر تدريبي مكتمل","Word — completed example","Word — exemple rempli")],
+["guide",L("دليل البدء وحل المشكلات","Quick start and troubleshooting","Démarrage et dépannage")],
+["pdf",L("PDF — مثال عربي وإنجليزي","PDF — Arabic–English example","PDF — exemple arabe–anglais")],
+["all",L("الباكدج الكاملة بكل اللغات","Complete package — all languages","Pack complet — toutes langues")]];
+function el(t,s,c){const e=document.createElement(t);if(s!==undefined)e.textContent=s;if(c)e.className=c;return e;}
+function filePath(l,k){if(k==="work")return `${l}/NASQ_Meeting_System_v2_${l}.xlsx`;if(k==="demo")return `${l}/NASQ_Meeting_System_v2_Demo_${l}.xlsx`;if(k==="mom")return `${l}/NASQ_Official_MOM_${l}.docx`;if(k==="example")return `${l}/NASQ_MOM_Example_${l}.docx`;if(k==="guide")return `${l}/NASQ_Quick_Start_and_Troubleshooting_${l}.txt`;if(k==="pdf")return "AR_EN/NASQ_MOM_Example_AR_EN.pdf";return "";}
+let cached=null;
+async function archive(){if(cached)return cached;const r=await fetch(URL_PATH,{cache:"no-cache"});if(!r.ok)throw Error("unavailable");const bytes=new Uint8Array(await r.arrayBuffer());if(bytes.length!==EXPECTED_SIZE||bytes[0]!==80||bytes[1]!==75)throw Error("size");if(!globalThis.crypto?.subtle)throw Error("crypto");const h=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));if(Array.from(h,x=>x.toString(16).padStart(2,"0")).join("")!==SHA)throw Error("hash");cached=bytes;return bytes;}
+async function extract(bytes,path){
+const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);let e=bytes.length-22;while(e>=Math.max(0,bytes.length-65557)&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0||v.getUint32(e,true)!==0x06054b50)throw Error("zip");
+let offset=v.getUint32(e+16,true),count=v.getUint16(e+10,true);const decoder=new TextDecoder("utf-8");
+for(let i=0;i<count;i++){if(offset+46>bytes.length||v.getUint32(offset,true)!==0x02014b50)throw Error("directory");const method=v.getUint16(offset+10,true),packed=v.getUint32(offset+20,true),unpacked=v.getUint32(offset+24,true),nl=v.getUint16(offset+28,true),xl=v.getUint16(offset+30,true),cl=v.getUint16(offset+32,true),local=v.getUint32(offset+42,true);const name=decoder.decode(bytes.slice(offset+46,offset+46+nl));if(name===path){if(local+30>bytes.length||v.getUint32(local,true)!==0x04034b50)throw Error("entry");const begin=local+30+v.getUint16(local+26,true)+v.getUint16(local+28,true);if(begin+packed>bytes.length)throw Error("bounds");const compressed=bytes.slice(begin,begin+packed);if(method===0){if(compressed.length!==unpacked)throw Error("size");return compressed;}if(method!==8||typeof DecompressionStream!=="function")throw Error("decompression");const plain=new Uint8Array(await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());if(plain.length!==unpacked)throw Error("size");return plain;}offset+=46+nl+xl+cl;}
+throw Error("missing entry");
+}
+function save(bytes,name){const url=URL.createObjectURL(new Blob([bytes],{type:"application/octet-stream"})),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+let probing=null;
+async function available(){if(cached)return true;if(!probing)probing=fetch(URL_PATH,{method:"HEAD",cache:"no-cache"}).then(r=>{const len=r.headers.get("content-length");return r.ok&&(!len||Number(len)===EXPECTED_SIZE)&&!(r.headers.get("content-type")||"").includes("text/html");}).catch(()=>false).finally(()=>{probing=null;});return probing;}
+window.NASQShowV2Download=async function(root){
+const panel=el("section",undefined,"learn-box");panel.hidden=true;root.prepend(panel);if(!(await available())||!panel.isConnected)return;
+panel.hidden=false;panel.append(el("h3",L("الإصدار الموسع V2 — اختر اللغة والملف","Expanded V2 — select language and file","V2 étendue — choisir langue et fichier")),el("p",L("21 تبويبًا، 200 اجتماع و500 بند متابعة. جميع الملفات مجانية. اختر الملف أو حمّل الباكدج الكاملة.","21 worksheets, 200 meetings and 500 actions. Free downloads. Choose a file or the complete package.","21 feuilles, 200 réunions et 500 actions. Gratuit. Choisissez un fichier ou le pack complet.")));
+const language=el("select"),type=el("select");language.id="v2-language";type.id="v2-file-type";for(const [id,label] of languages){const option=el("option",label);option.value=id;language.append(option);}language.value=lang==="ar"?"AR_EN":lang.toUpperCase();for(const [id,label] of formats){const option=el("option",label);option.value=id;type.append(option);}const a=el("label",L("لغة الملف","File language","Langue du fichier"));a.htmlFor=language.id;const b=el("label",L("نوع الملف","File type","Type de fichier"));b.htmlFor=type.id;const action=el("button",L("تحميل الملف","Download file","Télécharger"),"primary");action.type="button";const status=el("p","","learn-feedback");status.setAttribute("role","status");const guide=el("a",L("شرح التقارير الإضافية في V2","V2 additional reports guide","Guide des rapports V2"),"secondary");guide.href="#guide/executive";const row=el("div",undefined,"learn-actions");row.append(action,guide);panel.append(a,language,b,type,row,status);
+function update(){language.disabled=["all","pdf"].includes(type.value);}type.addEventListener("change",update);update();
+action.addEventListener("click",async()=>{action.disabled=true;status.textContent=L("جاري التحقق من سلامة الملف…","Verifying package integrity…","Vérification de l’intégrité…");try{const bytes=await archive();if(type.value==="all"){save(bytes,NAME);}else{const path=filePath(language.value,type.value);const data=await extract(bytes,path);save(data,path.split("/").pop());}status.textContent=L("تم تجهيز التحميل.","Download prepared.","Téléchargement préparé.");}catch(e){status.textContent=L("تعذر تنزيل الملف المنفرد أو التحقق من الباكدج. اختر الباكدج الكاملة إذا كان المتصفح لا يدعم فك الضغط، أو استخدم الإصدار السابق أدناه.","Could not verify or extract the file. Choose the full ZIP if your browser lacks decompression support, or use the previous edition below.","Impossible de vérifier ou extraire. Choisissez le ZIP complet si le navigateur ne décompresse pas, ou la version précédente.");}finally{action.disabled=false;}});
+const previous=panel.nextElementSibling; if(previous&&previous.tagName==="H2")previous.textContent=L("الإصدار السابق (V1)","Previous edition (V1)","Édition précédente (V1)");
+};
+})();
