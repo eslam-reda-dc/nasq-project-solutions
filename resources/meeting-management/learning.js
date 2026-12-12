@@ -2,7 +2,7 @@
 "use strict";
 const lang=document.documentElement.lang,li=({ar:0,en:1,fr:2})[lang]??1;
 const L=(a,b,c)=>[a,b,c][li], T=a=>Array.isArray(a)?a[li]:a;
-const guides=window.NASQMeetingGuide,course=window.NASQMeetingCourse,practice=window.NASQMeetingPractice;
+const guides=[...(window.NASQMeetingGuide||[]),...(window.NASQMeetingV2Guide||[])],course=window.NASQMeetingCourse,practice=window.NASQMeetingPractice;
 const root=document.getElementById("learning-view"),scenario=document.getElementById("scenario-panel"),crumb=document.getElementById("learn-current");
 if(!root||!guides||!course||!practice)return;
 const title=L("إدارة الاجتماعات والمتابعة","Meeting & action management","Gestion des réunions et actions");
@@ -68,7 +68,7 @@ const items=[
 ["NASQ_MOM_Example_AR_EN.pdf",L("PDF — معاينة المحضر","PDF — minutes preview","PDF — aperçu du PV"),L("شاهد شكل الوثيقة الرسمية قبل الاستخدام.","See what the issued document looks like.","Consultez la forme du document.")],
 ["NASQ_README.txt",L("دليل مختصر للتحميل","Offline quick guide","Guide hors ligne"),L("مرجع استخدام مختصر؛ الدليل المفصل هنا في الموقع.","Short offline reference; detailed guide is on this site.","Référence courte ; guide détaillé sur le site.")]];
 const box=section(L("اختيار الملف","File selection","Choisir le fichier"));const lab=el("label","",L("ماذا تريد تحميله؟","What do you want to download?","Que télécharger ?"));const s=el("select");s.id="meeting-file";lab.htmlFor=s.id;for(let i=0;i<items.length;i++){const o=el("option","",items[i][1]);o.value=String(i);s.append(o);}const description=p("");const link=downloadLink(items[0][1],items[0][0],"primary");const update=()=>{const v=items[Number(s.value)]||items[0];description.textContent=v[2];link.href="downloads/"+v[0];link.textContent=L("تحميل","Download","Télécharger")+" · "+v[1];};s.addEventListener("change",update);update();put(box,lab,s,description,actions(link,a(labels.quick,"#quick","secondary")));root.append(box,note(L("الإصدار المنشور الحالي: 80 اجتماعًا و120 بندًا. Excel Desktop / Microsoft 365 هو المستهدف؛ اختبر التوافق والطباعة قبل العمل الرسمي. لا تُعرض نسخ غير مرفوعة على أنها متاحة.","Current published edition: 80 meetings and 120 actions. Target: Excel Desktop / Microsoft 365; check compatibility and printing before official use. Unuploaded editions are not listed as available.","Édition publiée : 80 réunions, 120 actions. Cible Excel Desktop / Microsoft 365 ; vérifiez compatibilité et impression. Les éditions non publiées ne sont pas présentées comme disponibles.")));
-const detail=el("details");put(detail,el("summary","",L("عرض قائمة الملفات المباشرة","Show direct file links","Afficher les liens directs")));const d=el("div","detail-body");for(const item of items)d.append(p(""),downloadLink(item[1],item[0]));detail.append(d);root.append(detail);
+const detail=el("details");put(detail,el("summary","",L("عرض قائمة الملفات المباشرة","Show direct file links","Afficher les liens directs")));const d=el("div","detail-body");for(const item of items)d.append(p(""),downloadLink(item[1],item[0]));detail.append(d);root.append(detail);window.NASQShowV2Download?.(root);
 }
 function quick(){
 header("quick",L("طبّق على Demo أولًا. في نهاية الخطوات ستعرف أين تكتب البيانات وأين تقرأ النتائج.","Try Demo first. At the end you will know where to enter data and where to read results.","Essayez Demo d’abord. Vous saurez où saisir les données et lire les résultats."));
@@ -86,7 +86,7 @@ const ol=el("ol","learn-steps");for(const [id,name,desc] of blocks){const row=el
 }
 function guide(id){
 const current=guides.find(x=>x[0]===id)||guides[0];
-header("guide",L("اختر تبويب Excel من الفهرس. أرقام الأعمدة أدناه مأخوذة من النسخة المنشورة، وليست خانات افتراضية. الرموز الإنجليزية تظل كما هي داخل الملف.","Select an Excel worksheet. Column references are from the published workbook. Keep the English codes unchanged.","Choisissez une feuille Excel. Les références proviennent du classeur publié. Conservez les codes anglais."));
+header("guide",L("اختر تبويب Excel من الفهرس. التبويبات الأساسية للنسخة المنشورة، والتقارير الإضافية موضحة بأنها خاصة بـ V2. الرموز الإنجليزية تظل كما هي داخل الملف.","Select an Excel worksheet. Core references are from the published workbook; additional reports are labeled V2 only. Keep the English codes unchanged.","Choisissez une feuille Excel. Les références de base concernent le classeur publié ; rapports supplémentaires marqués V2. Conservez les codes anglais."));
 const body=layout(guides,current[0],"guide");put(body,heading(current[1]+" — "+T(current[2]),3),p(T(current[3])));
 if(current[4].length){body.append(heading(L("الخانات وطريقة إدخالها","Fields and entries","Champs et saisie"),3),table([L("الخلية / العمود","Cell / column","Cellule / colonne"),L("اسم الحقل","Field","Champ"),L("الشرح وطريقة الاستخدام","Meaning and use","Signification et usage")],current[4].map(x=>[x[0],x[1],T(x[2])])));}
 body.append(heading(L("مثال ومراجعة قبل الانتقال","Example and checks","Exemple et contrôle"),3),note(T(current[5])));
