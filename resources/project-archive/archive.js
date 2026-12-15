@@ -33,7 +33,7 @@ function render(){
   for(const [id,text] of Object.entries(translated)) get(id).textContent=text;
   get("home-link").href=`../../?lang=${lang}`;
   get("logs-link").href=`../project-logs/?lang=${lang}`;
-  get("items").replaceChildren(...copy.items.map(item=>element("li",item)));
+  const transitionLink=get("transition-toolkit-link"); if(transitionLink){transitionLink.textContent=({ar:"حزمة التحول إلى الأرشفة الإلكترونية",en:"Electronic Archiving Transition Toolkit",fr:"Kit de transition vers l’archivage électronique"})[lang];transitionLink.href="transition-toolkit/?lang="+lang;} get("items").replaceChildren(...copy.items.map(item=>element("li",item)));
   get("steps").replaceChildren(...copy.steps.map(([title,text])=>{
     const article=element("article","");
     article.append(element("h3",title),element("p",text));
